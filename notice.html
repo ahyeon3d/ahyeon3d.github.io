@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 캐릭터 제작 의뢰 안내</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+  <style>
+    :root {
+      --text: #333333;
+      --text-strong: #1a1d20;
+      --muted: #7a8190;
+      --card-bg: #ffffff;
+      --card-line: #eaedf1;
+      --mark: #fff3bf;
+      --accent-bg: #e7f0ff;
+      --accent: #2b6cb0;
+      --bar: #ced4da;
+    }
+
+    * { box-sizing: border-box; }
+
+    /* 임베드용: 배경 투명, 페이지 여백 없음 (여백은 부모 페이지가 담당) */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    .notice-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4px 4px 8px;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.8;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* 카드는 항상 흰 배경 + 어두운 글씨라서, 부모 페이지가 라이트든 다크든 그대로 읽힙니다 */
+    .card-section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-line);
+      border-radius: 12px;
+      padding: 28px 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    mark {
+      background-color: var(--mark);
+      color: #212529;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .sub-title {
+      margin: 18px 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-strong);
+      display: flex;
+      align-items: center;
+    }
+    .sub-title::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      background-color: var(--bar);
+      margin-right: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .sub-title:first-of-type { margin-top: 0; }
+
+    .text-intro { margin: 0 0 16px; }
+    .text-item  { margin: 0 0 6px; }
+    .text-block { margin: 0 0 14px; }
+    .text-last  { margin-bottom: 0; }
+
+    .text-caption {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .text-center { text-align: center; }
+
+    .logo-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-top: 8px;
+    }
+    .logo-list.center { justify-content: center; }
+    .logo-list img {
+      height: 50px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .process-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .process-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text {
+      font-weight: 600;
+      color: #2b303a;
+    }
+
+    @media (max-width: 520px) {
+      .notice-container { font-size: 15px; gap: 14px; }
+      .card-section { padding: 22px 18px; }
+      .logo-list { gap: 16px; }
+      .logo-list img { height: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="notice-container" id="notice">
+
+  <!-- 1. 소개 -->
+  <div class="card-section">
+    <p class="text-intro">안녕하세요, 3D 캐릭터 제작자 <b>AH3D</b>입니다.</p>
+    <p class="text-item">해당 작업은 모델에 포함된 모든 데이터를 처음부터 제작하는 <b>풀 오리지널</b> 의뢰입니다.</p>
+    <p class="text-item">· 삼면도(앞, 옆, 뒤) <b>필수</b></p>
+    <p class="text-item text-last">· Booth 아이템을 사용하지 않습니다.</p>
+  </div>
+
+  <!-- 2. 사용 프로그램 -->
+  <div class="card-section text-center">
+    <p class="section-title"><mark>사용 프로그램</mark></p>
+    <div class="logo-list center">
+      <img src="blender_logo.png" alt="Blender" loading="lazy">
+      <img src="cs_logo.png" alt="Clip Studio Paint" loading="lazy">
+      <img src="painter_logo.png" alt="Substance Painter" loading="lazy">
+    </div>
+  </div>
+
+  <!-- 3. 포트폴리오 -->
+  <div class="card-section text-center">
+    <p class="section-title"><mark>포트폴리오</mark></p>
+    <p class="text-caption text-last">※ 위로 갈수록 최신 작업물입니다.</p>
+  </div>
+
+  <!-- 4. 작업 순서 -->
+  <div class="card-section">
+    <p class="section-title"><mark>작업 순서</mark></p>
+    <div class="process-timeline">
+      <div class="process-step"><span class="step-num">1</span><span class="step-text">견적 문의</span></div>
+      <div class="process-step"><span class="step-num">2</span><span class="step-text">결제</span></div>
+      <div class="process-step"><span class="step-num">3</span><span class="step-text">모델링</span></div>
+      <div class="process-step"><span class="step-num">4</span><span class="step-text">텍스쳐링</span></div>
+      <div class="process-step"><span class="step-num">5</span><span class="step-text">리깅</span></div>
+      <div class="process-step"><span class="step-num">6</span><span class="step-text">표정, 쉐이프 키 작업</span></div>
+      <div class="process-step"><span class="step-num">7</span><span class="step-text">유니티 셋업 <span class="text-caption">(옵션을 추가한 경우)</span></span></div>
+    </div>
+  </div>
+
+  <!-- 5. 작업 데이터 안내 -->
+  <div class="card-section">
+    <p class="section-title"><mark>작업 데이터 관련 안내</mark></p>
+    <p class="sub-title">아바타 사양</p>
+    <p class="text-item">· T포즈, 3만~7만 폴리곤 내외의 휴머노이드 리깅 <span class="text-caption">(나체 소체는 포함되어 있지 않습니다.)</span></p>
+    <p class="text-item">· ARkit용 52개 블렌드쉐이프</p>
+    <p class="text-item" style="margin-bottom:14px;">· 모델에 사용된 텍스쳐(.png)</p>
+    <p class="text-block text-last">기본 작업물은 바로 사용하실 수 없는 온전한 <b>.fbx</b> 형태이며, 버츄얼 프로그램(멜리고, 와루도 등)에서 사용하실 경우 추가 변환 작업이 필요합니다.</p>
+  </div>
+
+  <!-- 6. 문의 양식 -->
+  <div class="card-section">
+    <p class="section-title"><mark>문의 양식</mark></p>
+    <p class="text-item">활동명(닉네임):</p>
+    <p class="text-item">방송 주소: <span class="text-caption">아직 없는 경우, 없음으로 적어주셔도 됩니다.</span></p>
+    <p class="text-item">원하는 마감 기한: <span class="text-caption">O월 O일까지 등</span></p>
+    <p class="text-item text-last">삼면도 원화:</p>
+  </div>
+
+  <!-- 7. 주의사항 -->
+  <div class="card-section">
+    <p class="section-title" style="margin-bottom:20px;"><mark>주의사항 안내</mark></p>
+
+    <p class="sub-title">저작권</p>
+    <p class="text-item">완성된 3D 데이터에 대한 저작권은 저(AH3D)에게 있습니다. 방송 송출 등에 사용하실 수 있으며, 제작된 데이터를 생방송 송출 이외의 상업적 목적으로 2차 사용하실 경우, 저작권 협의가 필수적으로 필요합니다.</p>
+    <p class="text-block text-caption">* 상업적 목적의 2차 사용 예시: 3D 모델을 활용한 굿즈 판매, 유료 콘서트 등</p>
+
+    <p class="sub-title">작업 중</p>
+    <p class="text-block">작업의 퀄리티를 위해 작업 중 피드백 횟수를 제한하고 있지 않습니다. 단, 이미 피드백으로 수정된 부분을 재수정할 경우 추가 금액이 발생할 수 있으며, 청구 이유와 금액을 사전에 안내해드립니다.</p>
+    <p class="text-block">작업 기간은 평균 60~90일 내로 잡고 있으며, 소통이 지연될 경우 기한에 변동이 생길 수 있습니다.</p>
+
+    <p class="sub-title">완료 이후</p>
+    <p class="text-item">완성된 모델 데이터 파일은 추가 수정, 타 작가에게 추가 의뢰 등 수정에 대해 제한하고 있지 않습니다만, 다음 조항이 추가됩니다.</p>
+    <p class="text-item">· 수정 이후 발생된 문제에 대해서 책임지지 않습니다.</p>
+    <p class="text-block">· 변형된 모델은 재작업에 제한이 있거나, 추가금이 발생될 수 있습니다.</p>
+    <p class="text-block">최종 작업물 전달 후 30일간 파일을 보관하며, 이후엔 용량 문제로 .fbx, 텍스쳐 png를 제외한 모든 셋업 파일(유니티 프로젝트 등)을 파기하고 있습니다.</p>
+
+    <p class="sub-title">A/S 정책</p>
+    <p class="text-item">최종 파일 전달 이후 30일 내 무상 A/S를 진행하고 있으며, A/S는 제가 끝마친 작업 지점부터 가능합니다. 제가 최종으로 작업한 상태가 아닌 추가 수정 이후 발생한 모델 오류는 수정이 어렵습니다.</p>
+    <p class="text-block text-caption">* 제 파일 → 타 작가에게 추가 수정 → 이후 문제 발생 등</p>
+
+    <p class="sub-title">포트폴리오 공개</p>
+    <p class="text-last" style="margin:0;">모든 작업물은 포트폴리오로 공개될 수 있습니다. 공개 날짜는 협의 후 진행합니다.</p>
+  </div>
+
+</div>
+
+<!-- 임베드 높이 자동 조절: 부모 페이지에 높이를 알려줍니다 (부모가 받지 않으면 아무 일도 일어나지 않음) -->
+<script>
+  (function () {
+    var box = document.getElementById('notice');
+    function sendHeight() {
+      var h = Math.ceil(box.getBoundingClientRect().height) + 12;
+      try { parent.postMessage({ type: 'ah3d-notice-height', height: h }, '*'); } catch (e) {}
+    }
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+    if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(box);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sendHeight);
+  })();
+</script>
+
+</body>
+</html>
