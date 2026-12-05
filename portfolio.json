@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "title": "하츠네 미쿠 V6",
+    "image": "images/portfolio/1_miku.png",
+    "date": "2026-12-05"
+  },
+  {
+    "title": "이전 작업",
+    "image": "images/portfolio/char00.png",
+    "date": "2026-09-14"
+  }
+]
