@@ -1,12 +1,25 @@
+
 [
   {
-    "title": "하츠네 미쿠 V6",
-    "image": "images/portfolio/1_miku.png",
-    "date": "2026-12-05"
+    "title": "하츠네 미쿠",
+    "image": "images/portfolio/1/thumbnail.png",
+    "start": "2026-05-01",
+    "end": "2026-09-08",
+    "images": [
+      "images/portfolio/1/front.png",
+      "images/portfolio/1/express-1.png",
+      "images/portfolio/1/express-2.png"
+    ]
   },
-  {
-    "title": "이전 작업",
-    "image": "images/portfolio/char00.png",
-    "date": "2026-09-14"
+    {
+    "title": "토키노 메리",
+    "image": "images/portfolio/2/thumbnail.png",
+    "start": "2026-10-29",
+    "end": "2026-11-23",
+    "images": [
+      "images/portfolio/2/front_back.png",
+      "images/portfolio/2/Texture_3_view.png"
+    ],
+    "youtube": "https://youtu.be/xxxxxxxxxxx"
   }
 ]
