@@ -1,4 +1,5 @@
 :root {
+  --scale: 1.13;
   --text: #333333;
   --text-strong: #1a1d20;
   --muted: #7a8190;
@@ -19,6 +20,7 @@ html, body {
 }
 
 .notice-container {
+  zoom: var(--scale);
   max-width: 720px;
   margin: 0 auto;
   padding: 4px 4px 8px;
@@ -236,7 +238,7 @@ mark {
 .more-btn[hidden] { display: none; }
 
 @media (max-width: 520px) {
-  .notice-container { font-size: 15px; gap: 14px; }
+  .notice-container { zoom: 1.07; font-size: 15px; gap: 14px; }
   .card-section { padding: 22px 18px; }
   .logo-list { gap: 16px; }
   .logo-list img { height: 40px; }
