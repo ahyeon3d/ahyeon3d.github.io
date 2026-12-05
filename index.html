@@ -7,152 +7,7 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-
-  <style>
-    :root {
-      --text: #333333;
-      --text-strong: #1a1d20;
-      --muted: #7a8190;
-      --card-bg: #ffffff;
-      --card-line: #eaedf1;
-      --mark: #fff3bf;
-      --accent-bg: #e7f0ff;
-      --accent: #2b6cb0;
-      --bar: #ced4da;
-    }
-
-    * { box-sizing: border-box; }
-
-    /* 임베드용: 배경 투명, 페이지 여백 없음 (여백은 부모 페이지가 담당) */
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: transparent;
-    }
-
-    .notice-container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 4px 4px 8px;
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
-      font-size: 15.5px;
-      line-height: 1.8;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* 카드는 항상 흰 배경 + 어두운 글씨라서, 부모 페이지가 라이트든 다크든 그대로 읽힙니다 */
-    .card-section {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-line);
-      border-radius: 12px;
-      padding: 28px 30px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-    }
-
-    mark {
-      background-color: var(--mark);
-      color: #212529;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-
-    .section-title {
-      margin: 0 0 16px;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .sub-title {
-      margin: 18px 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-strong);
-      display: flex;
-      align-items: center;
-    }
-    .sub-title::before {
-      content: "";
-      width: 4px;
-      height: 14px;
-      background-color: var(--bar);
-      margin-right: 8px;
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-    .sub-title:first-of-type { margin-top: 0; }
-
-    .text-intro { margin: 0 0 16px; }
-    .text-item  { margin: 0 0 6px; }
-    .text-block { margin: 0 0 14px; }
-    .text-last  { margin-bottom: 0; }
-
-    .text-caption {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .text-center { text-align: center; }
-
-    .logo-list {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 24px;
-      margin-top: 8px;
-    }
-    .logo-list.center { justify-content: center; }
-    .logo-list img {
-      height: 50px;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .process-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .process-step {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background-color: var(--accent-bg);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .step-text {
-      font-weight: 600;
-      color: #2b303a;
-    }
-
-    @media (max-width: 520px) {
-      .notice-container { font-size: 15px; gap: 14px; }
-      .card-section { padding: 22px 18px; }
-      .logo-list { gap: 16px; }
-      .logo-list img { height: 40px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -176,10 +31,14 @@
     </div>
   </div>
 
-  <!-- 3. 포트폴리오 -->
-  <div class="card-section text-center">
-    <p class="section-title"><mark>포트폴리오</mark></p>
-    <p class="text-caption text-last">※ 위로 갈수록 최신 작업물입니다.</p>
+  <!-- 3. 포트폴리오 (내용은 portfolio.json에서 자동으로 불러옵니다) -->
+  <div class="card-section">
+    <p class="section-title text-center"><mark>포트폴리오</mark></p>
+    <p class="text-caption text-center">※ 위로 갈수록 최신 작업물입니다.</p>
+    <div id="portfolio" class="portfolio-grid"></div>
+    <div class="text-center">
+      <button type="button" id="portfolio-more" class="more-btn" hidden>더 보기</button>
+    </div>
   </div>
 
   <!-- 4. 작업 순서 -->
@@ -243,7 +102,9 @@
 
 </div>
 
-<!-- 임베드 높이 자동 조절: 부모 페이지에 높이를 알려줍니다 (부모가 받지 않으면 아무 일도 일어나지 않음) -->
+<script src="portfolio.js"></script>
+
+<!-- 임베드 높이 자동 조절 -->
 <script>
   (function () {
     var box = document.getElementById('notice');
