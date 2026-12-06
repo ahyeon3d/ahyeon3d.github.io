@@ -90,12 +90,10 @@
     thumb.appendChild(img);
     btn.appendChild(thumb);
 
-    var period = getPeriod(item);
-    if (item.title || period.days) {
+    if (item.title) {
       var meta = document.createElement('div');
       meta.className = 'pf-meta';
-      if (item.title) meta.appendChild(span('pf-title', item.title));
-      if (period.days) meta.appendChild(span('pf-date', '작업 ' + period.days + '일'));
+      meta.appendChild(span('pf-title', item.title));
       btn.appendChild(meta);
     }
     return btn;
@@ -141,6 +139,8 @@
     if (period.text) info.appendChild(span('pf-panel-period', '작업기간 ' + period.text));
     head.appendChild(info);
     el.appendChild(head);
+    var specs = buildSpecs(item);
+    if (specs) el.appendChild(specs);
 
     // 유튜브
     toList(item.youtube).forEach(function (v) {
@@ -194,6 +194,34 @@
       if (btn) btn.focus();
     });
     return b;
+  }
+
+    /* ---------- 사양 (폴리곤 / 기술스택) ---------- */
+  function buildSpecs(item) {
+    var poly = formatPolygon(item.polygon);
+    var tech = String(item.tech || '').trim();
+    if (!poly && !tech) return null;
+
+    var box = document.createElement('div');
+    box.className = 'pf-specs';
+    if (poly) box.appendChild(specRow('폴리곤', poly));
+    if (tech) box.appendChild(specRow('기술스택', tech));
+    return box;
+  }
+
+  function specRow(label, value) {
+    var row = document.createElement('div');
+    row.className = 'pf-spec';
+    row.appendChild(span('pf-spec-label', label));
+    row.appendChild(span('pf-spec-value', value));
+    return row;
+  }
+
+  // 45000 → △45,000 (숫자가 아닌 글자를 적으면 그대로 △ 뒤에 붙임)
+  function formatPolygon(v) {
+    if (v === undefined || v === null || v === '') return '';
+    var n = Number(String(v).replace(/[,\s]/g, ''));
+    return '△' + (isNaN(n) ? String(v) : n.toLocaleString('en-US'));
   }
 
   /* ---------- 작업 기간 ---------- */

@@ -157,7 +157,6 @@ mark {
 
 .pf-meta { margin-top: 8px; line-height: 1.5; }
 .pf-title { display: block; font-size: 14.5px; font-weight: 600; color: var(--text-strong); }
-.pf-date { display: block; font-size: 12.5px; color: var(--muted); }
 
 /* 펼쳐지는 상세 영역 */
 .pf-panel {
@@ -176,6 +175,20 @@ mark {
 }
 .pf-panel-title { display: block; font-size: 16px; font-weight: 700; color: var(--text-strong); }
 .pf-panel-period { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+
+.pf-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--card-line);
+  border-radius: 8px;
+}
+.pf-spec { display: flex; gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.6; }
+.pf-spec-label { flex: 0 0 64px; font-size: 14px; font-weight: 700; color: var(--text-strong); }
+.pf-spec-value { flex: 1; min-width: 0; white-space: pre-line; }
 
 .pf-close {
   flex-shrink: 0;
