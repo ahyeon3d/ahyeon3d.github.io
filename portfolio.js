@@ -5,10 +5,10 @@
     dataUrl: 'portfolio.json',
     pageSize: 6,          // 처음에 보여줄 개수 / "더 보기"를 누를 때마다 늘어나는 개수
     newestFirst: true,    // true: JSON의 맨 아래(마지막) 항목이 화면 맨 위에 표시됩니다
-    inclusiveDays: true   // true: 시작일과 종료일을 모두 포함해 계산 (9/1~9/3 → 3일)
+    // inclusiveDays: true   // true: 시작일과 종료일을 모두 포함해 계산 (9/1~9/3 → 3일)
   };
 
-  var DAY = 86400000;
+  // var DAY = 86400000;
   var grid = document.getElementById('portfolio');
   var moreBtn = document.getElementById('portfolio-more');
   if (!grid) return;
@@ -135,8 +135,8 @@
     head.className = 'pf-panel-head';
     var info = document.createElement('div');
     if (item.title) info.appendChild(span('pf-panel-title', item.title));
-    var period = getPeriod(item);
-    if (period.text) info.appendChild(span('pf-panel-period', '작업기간 ' + period.text));
+    // var period = getPeriod(item);
+    // if (period.text) info.appendChild(span('pf-panel-period', '작업기간 ' + period.text));
     head.appendChild(info);
     el.appendChild(head);
     var specs = buildSpecs(item);
@@ -225,23 +225,23 @@
   }
 
   /* ---------- 작업 기간 ---------- */
-  function parseDate(s) {
-    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
-    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
-  }
+  // function parseDate(s) {
+  //   var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
+  //   return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN;
+  // }
 
-  function getPeriod(item) {
-    var s = parseDate(item.start), e = parseDate(item.end);
-    var out = { text: '', days: 0 };
-    if (isNaN(s)) return out;
-    if (isNaN(e)) { out.text = item.start + ' ~ 진행 중'; return out; }
-        out.text = item.start + ' ~ ' + item.end;
-    if (e >= s) {
-      out.days = Math.round((e - s) / DAY) + (CONFIG.inclusiveDays ? 1 : 0);
-      out.text += ' (' + out.days + '일)';
-    }
-    return out;
-  }
+  // function getPeriod(item) {
+  //   var s = parseDate(item.start), e = parseDate(item.end);
+  //   var out = { text: '', days: 0 };
+  //   if (isNaN(s)) return out;
+  //   if (isNaN(e)) { out.text = item.start + ' ~ 진행 중'; return out; }
+  //       out.text = item.start + ' ~ ' + item.end;
+  //   if (e >= s) {
+  //     out.days = Math.round((e - s) / DAY) + (CONFIG.inclusiveDays ? 1 : 0);
+  //     out.text += ' (' + out.days + '일)';
+  //   }
+  //   return out;
+  // }
 
   /* ---------- 유틸 ---------- */
   function toList(v) {

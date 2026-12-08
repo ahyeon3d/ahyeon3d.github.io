@@ -3,8 +3,6 @@
   {
     "title": "하츠네 미쿠",
     "image": "images/portfolio/1/thumbnail.png",
-    "start": "2026-05-01",
-    "end": "2026-09-08",
     "polygon": 24554,
     "tech": ".pmx, MMD blendshape 포함\nMMD 사용을 상정하여 제작됨",
     "images": [
@@ -16,8 +14,6 @@
     {
     "title": "토키노 메리",
     "image": "images/portfolio/2/thumbnail.png",
-    "start": "2026-10-29",
-    "end": "2026-11-23",
     "polygon": 42504,
     "tech": "NiloToon, Magica Cloth 2, ARKit Blendshape\nMeligo 컨버팅",
     "images": [
