@@ -6,7 +6,8 @@
   var FIELDS = [
     { id: 'inq-name',     label: '활동명(닉네임)' },
     { id: 'inq-stream',   label: '방송 주소' },
-    { id: 'inq-deadline', label: '원하는 마감 기한' }
+    { id: 'inq-deadline', label: '원하는 마감 기한' },
+    { id: 'inq-memo', label: '기타 사항'}
   ];
 
   var copyBtn = document.getElementById('inq-copy');
