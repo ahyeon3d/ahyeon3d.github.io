@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D 캐릭터 제작 의뢰 안내</title>
+  <title>AH3D Commission</title>
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -65,13 +65,33 @@
     <p class="text-block text-last">기본 작업물은 바로 사용하실 수 없는 온전한 <b>.fbx</b> 형태이며, 버츄얼 프로그램(멜리고, 와루도 등)에서 사용하실 경우 추가 변환 작업이 필요합니다.</p>
   </div>
 
-  <!-- 6. 문의 양식 -->
+    <!-- 6. 문의 양식 -->
   <div class="card-section">
     <p class="section-title"><mark>문의 양식</mark></p>
-    <p class="text-item">활동명(닉네임):</p>
-    <p class="text-item">방송 주소: <span class="text-caption">아직 없는 경우, 없음으로 적어주셔도 됩니다.</span></p>
-    <p class="text-item">원하는 마감 기한: <span class="text-caption">O월 O일까지 등</span></p>
-    <p class="text-item text-last">삼면도 원화:</p>
+    <p class="text-caption" style="margin:0 0 18px;">아래 내용을 작성한 뒤 <b>복사하기</b>를 눌러 문의 메시지에 붙여넣어 주세요.</p>
+
+    <form id="inquiry-form" class="inquiry-form" autocomplete="off">
+      <div class="inq-field">
+        <label for="inq-name">활동명(닉네임)</label>
+        <input type="text" id="inq-name">
+      </div>
+      <div class="inq-field">
+        <label for="inq-stream">방송 주소 <span class="text-caption">아직 없는 경우, 없음으로 적어주셔도 됩니다.</span></label>
+        <input type="text" id="inq-stream">
+      </div>
+      <div class="inq-field">
+        <label for="inq-deadline">원하는 마감 기한 <span class="text-caption">O월 O일까지 등</span></label>
+        <input type="text" id="inq-deadline">
+      </div>
+      <div class="inq-field">
+        <label for="inq-ref">삼면도 원화 <span class="text-caption">이미지 링크나 설명을 적어주세요.</span></label>
+        <textarea id="inq-ref" rows="3"></textarea>
+      </div>
+
+      <button type="button" id="inq-copy" class="inq-copy">복사하기</button>
+      <p id="inq-status" class="text-caption text-center inq-status" role="status" aria-live="polite"></p>
+      <textarea id="inq-fallback" class="inq-fallback" readonly hidden></textarea>
+    </form>
   </div>
 
   <!-- 7. 주의사항 -->
@@ -103,6 +123,7 @@
 </div>
 
 <script src="portfolio.js"></script>
+<script src="inquiry.js"></script>
 
 <!-- 임베드 높이 자동 조절 -->
 <script>
