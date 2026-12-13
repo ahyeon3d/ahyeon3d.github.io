@@ -11,7 +11,7 @@
       "images/portfolio/1/express-2.png"
     ]
   },
-    {
+  {
     "title": "토키노 메리",
     "image": "images/portfolio/2/thumbnail.png",
     "polygon": 42504,
@@ -21,5 +21,16 @@
       "images/portfolio/2/Texture_3_view.png"
     ],
     "youtube": "https://www.youtube.com/watch?v=unrzKLOYFCs"
+  },
+  {
+    "title": "키사키(수영복)",
+    "image": "images/portfolio/3/thumbnail.png",
+    "polygon": 43958,
+    "tech": "NiloToon, Magica Cloth 2",
+    "images": [
+      "images/portfolio/3/front_back.png",
+      "images/portfolio/3/expression.png"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=a3Y2CEJICZY"
   }
 ]
