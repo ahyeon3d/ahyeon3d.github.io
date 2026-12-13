@@ -15,12 +15,23 @@
   var fallback = document.getElementById('inq-fallback');
   var timer;
 
+  var agree = document.getElementById('inq-agree');
+  var agreeText = document.getElementById('inq-agree-text');
+  var HINT = '위 확인 문구 체크 후에 복사할 수 있습니다.';
+
+  function refresh() {
+    copyBtn.disabled = !agree.checked;
+    if (!copyBtn.classList.contains('is-done')) setStatus(agree.checked ? '' : HINT);
+  }
+  agree.addEventListener('change', refresh);
+
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
   function buildText() {
-    return FIELDS.map(function (f) {
+    var body = FIELDS.map(function (f) {
       return f.label + ': ' + document.getElementById(f.id).value.trim();
     }).join('\n');
+    return body + '\n\n☑ ' + agreeText.textContent.trim();
   }
 
   function legacyCopy(text) {
@@ -49,6 +60,7 @@
   function setStatus(msg) { statusEl.textContent = msg; }
 
   copyBtn.addEventListener('click', function () {
+    if (!agree.checked) return;
     var text = buildText();
     clearTimeout(timer);
 
@@ -60,7 +72,7 @@
       timer = setTimeout(function () {
         copyBtn.textContent = '복사하기';
         copyBtn.classList.remove('is-done');
-        setStatus('');
+        refresh();
       }, 2500);
     }).catch(function () {
       // 자동 복사가 막힌 환경: 내용을 보여주고 직접 복사하게 안내
@@ -71,4 +83,5 @@
       setStatus('자동 복사가 막혀 있어요. 아래 내용을 직접 복사(Ctrl+C)해 주세요.');
     });
   });
+  refresh();
 })();

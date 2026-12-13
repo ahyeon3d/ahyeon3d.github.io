@@ -294,6 +294,33 @@ mark {
 .inq-copy:hover { filter: brightness(1.08); }
 .inq-copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .inq-copy.is-done { background: #2f9e5b; }
+.inq-agree {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: #f8f9fb;
+  border: 1px solid var(--card-line);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.inq-agree input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.inq-copy:disabled,
+.inq-copy:disabled:hover {
+  background: #c5cad3;
+  cursor: not-allowed;
+  filter: none;
+}
 
 .inq-status { min-height: 1.6em; margin: 0; }
 .inq-fallback { background: #f8f9fb; resize: vertical; min-height: 110px; }
